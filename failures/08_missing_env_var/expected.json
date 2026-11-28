@@ -1,0 +1,5 @@
+{
+  "category": "config_error",
+  "root_cause": "In sample_app/main.py line 4, os.environ[\"APP_ENV\"] raised KeyError: 'APP_ENV', because the APP_ENV environment variable was not set when the container started in CI.",
+  "fix": "In .github/workflows/ci.yml, in the Run container step, add -e APP_ENV=test to the docker run command."
+}
