@@ -103,18 +103,18 @@ Known limitations:
 - 10 cases on one small app is a small, self-made dataset, not a benchmark.
 
 ## Roadmap
- 
+
 - [x] Dockerized FastAPI sample app
 - [x] GitHub Actions pipeline with smoke test and log capture on failure
 - [x] Local CI script (`scripts/local_ci.sh`)
 - [x] Error extraction, secret redaction, structured JSON diagnosis with a local LLM
-- [ ] 10 labeled failure cases and an evaluation script that reports accuracy
+- [x] 10 labeled failure cases and an evaluation script that reports accuracy
+- [x] JSON schema validation with retry on invalid output
 - [ ] Fetch failed-run logs automatically via the GitHub REST API
-- [ ] JSON schema validation with retry on invalid output
 - [ ] Escalate low-confidence diagnoses to a cloud LLM (Anthropic/OpenAI API)
 - [ ] RAG over past failures to ground suggested fixes
 - [ ] Open fix pull requests automatically (PyGithub)
 - [ ] MCP server exposing the agent as tools
 - [ ] Trivy container-image scan in CI
 - [ ] Kubernetes deployment manifests
-- [ ] pytest suite
+- [ ] pytest suite (CI step and 2 API tests exist; suite not yet expanded)
