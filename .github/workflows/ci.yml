@@ -9,6 +9,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run tests
+        run: |
+          pip install -r sample_app/requirements.txt pytest httpx
+          python -m pytest sample_app -q      
+
       - name: Build Docker image
         run: docker build -t sample-app ./sample_app
 
