@@ -2,7 +2,7 @@
  
 An AI agent that reads the logs of a failed CI/CD build, finds the root cause, and suggests the fix, the way an on-call engineer would triage a red pipeline.
  
-> **Status: in active development.** The CI pipeline, local CI script, and LLM diagnosis agent are working; the remaining pieces are listed in the [Roadmap](#roadmap).
+> **Status: in active development.** The CI pipeline, local CI script, LLM diagnosis agent, 10-case labeled dataset, and evaluation script are working; the remaining pieces are listed in the [Roadmap](#roadmap).
  
 ## Why
  
@@ -21,14 +21,16 @@ flowchart LR
     G --> H[Compare with labeled<br/>expected answer]
 ```
  
-1. **CI pipeline** (`.github/workflows/ci.yml`): builds the Dockerized FastAPI app, starts the container, runs a `curl` smoke test, and dumps the container logs if anything fails.
+1. **CI pipeline** (`.github/workflows/ci.yml`): runs pytest, builds the Dockerized FastAPI app, starts the container, runs a `curl` smoke test, and dumps the container logs if anything fails.
 2. **Error extraction** (`agent/diagnose.py`): strips timestamps and keeps only the lines around errors and tracebacks, so the model reads signal instead of noise.
 3. **Secret redaction**: GitHub tokens, API keys, and passwords are masked before the log is sent to any model.
-4. **Diagnosis**: a local Qwen3 model (Ollama, temperature 0, JSON mode) returns a structured diagnosis.
-5. **Evaluation**: each failure case has a labeled `expected.json`, and the agent's answer is checked against it.
+4. **Diagnosis**: a local Qwen3 model (Ollama, temperature 0, JSON mode) returns a structured diagnosis. The output is schema-checked, and the model is re-asked if the JSON is invalid or the server errors.
+5. **Evaluation** (`agent/eval.py`): every failure case is run several times and the agent's category is checked against the labeled `expected.json`.
 ## Repository layout
  
 ```
+agent/eval.py          Runs every failure case N times and reports accuracy
+sample_app/test_main.py  pytest tests for the sample app
 sample_app/            FastAPI app + Dockerfile that the pipeline builds
 .github/workflows/     GitHub Actions CI pipeline
 scripts/local_ci.sh    Runs the same pipeline locally in one command
@@ -70,12 +72,36 @@ Example output:
 ```
  
 ## Failure cases
- 
-| # | Case | Status |
-|---|------|--------|
-| 01 | Missing dependency (`import requests` not in requirements) | Done |
-| 02–10 | Import typo, syntax error, port mismatch, broken Dockerfile, bad base image, bad dependency version, missing config, wrong app module, failing test | In progress |
- 
+
+Ten reproducible failures, each injected into the sample app on its own branch (`failure/NN-...`):
+
+| # | Case | Expected category | Agent (3 runs) |
+|---|------|-------------------|----------------|
+| 01 | `requests` missing from requirements | missing_dependency | 3/3 |
+| 02 | `FastAPi` import typo | import_typo | 3/3 |
+| 03 | Missing `:` in `def home()` | syntax_error | 3/3 |
+| 04 | Dockerfile `--port 8080`, CI uses 8000 | port_mismatch | 0/3 |
+| 05 | `COPY requirement.txt` typo | dockerfile_error | 3/3 |
+| 06 | Base image `python:3.11-slimm` | dockerfile_error | 3/3 |
+| 07 | `fastapi==99.0.0` does not exist | dependency_version_error | 3/3 |
+| 08 | `APP_ENV` env var not set | config_error | 3/3 |
+| 09 | `CMD main:ap` instead of `main:app` | dockerfile_error | 0/3 |
+| 10 | `/add` returns `a - b`, pytest fails | test_failure | 3/3 |
+
+## Evaluation
+
+```bash
+python agent/eval.py 3     # run every case 3 times
+```
+
+Result on 10 cases x 3 runs: **24/30 runs correct (80%)**, 8/10 cases correct in all 3 runs. Only the `category` is checked so far, not the quality of the suggested fix.
+
+Known limitations:
+- The agent only sees the CI log. Cases 04 and 09 fail because the real cause (a wrong port or app name in the Dockerfile `CMD`) is not in the log, so the model guesses. Giving it the Dockerfile and `ci.yml` as context is the next fix.
+- Self-reported confidence is not calibrated: wrong answers often come with 0.8-0.9.
+- Answers are not fully deterministic even at temperature 0 (case 04 returned different categories across runs), which is why each case is run 3 times.
+- 10 cases on one small app is a small, self-made dataset, not a benchmark.
+
 ## Roadmap
  
 - [x] Dockerized FastAPI sample app
