@@ -1,0 +1,5 @@
+{
+  "category": "test_failure",
+  "root_cause": "The test test_add in sample_app/test_main.py failed: GET /add?a=2&b=3 returned {'result': -1} but the test expects {'result': 5}. The test is correct; the bug is in sample_app/main.py line 10, where the /add endpoint computes a - b instead of a + b.",
+  "fix": "In sample_app/main.py line 10, change 'return {\"result\": a - b}' to 'return {\"result\": a + b}'."
+}
