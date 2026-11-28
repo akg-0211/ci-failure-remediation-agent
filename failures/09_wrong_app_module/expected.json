@@ -1,0 +1,5 @@
+{
+  "category": "dockerfile_error",
+  "root_cause": "In sample_app/Dockerfile line 7, the CMD runs 'uvicorn main:ap', but main.py defines the FastAPI object as 'app', not 'ap'. Uvicorn fails with 'Attribute \"ap\" not found in module \"main\"', so the server never starts.",
+  "fix": "In sample_app/Dockerfile line 7, change 'main:ap' to 'main:app' in the CMD, then rebuild the image."
+}
