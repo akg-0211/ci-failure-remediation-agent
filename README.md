@@ -94,13 +94,18 @@ Ten reproducible failures, each injected into the sample app on its own branch (
 python agent/eval.py 3     # run every case 3 times
 ```
 
-Result on 10 cases x 3 runs: **30/30 runs correct (100%)**, 10/10 cases correct in all 3 runs. Only the `category` is checked so far, not the quality of the suggested fix.
+Result on 10 cases x 3 runs:
+
+- Category accuracy: **30/30 (100%)**
+- Full accuracy (category is right and the suggested fix names the right file and token): **15/30 (50%)**, 5/10 cases fully right in all 3 runs
+
+The fix check is a keyword filter: each `expected.json` lists tokens (for example `ci.yml`, `APP_ENV`) that the suggested fix must mention. It catches vague or wrong-target fixes, but it cannot tell whether a fix points in the right direction.
 
 History: with a 5-line context window around each error, the result was 24/30 (80%). In case 04 the line that names the cause (`Uvicorn running on http://0.0.0.0:8080`) sat 8 lines after the error line and was cut off. Widening the window to 10 lines fixed cases 04 and 09.
 
 Known limitations:
 - The window was tuned on the same 10 cases it is evaluated on, so 100% overstates real accuracy. Unseen cases are needed to measure generalisation.
-- A correct category does not mean a correct fix. In case 04 the agent picks `port_mismatch` but suggests changing the `curl` port instead of the Dockerfile `--port`. Fix quality is not checked yet.
+- The agent finds the category reliably but often gives vague or wrong fixes (cases 04, 05, 08, 09, 10), even though its prompt asks for the exact change and the file name.
 - A wider window adds noise and can hit the 6000-character cap on longer logs.
 - Self-reported confidence is not calibrated: wrong answers often come with 0.8-0.9.
 - Answers are not fully deterministic even at temperature 0, which is why each case is run 3 times.
@@ -121,5 +126,6 @@ Known limitations:
 - [ ] MCP server exposing the agent as tools
 - [ ] Trivy container-image scan in CI
 - [ ] Kubernetes deployment manifests
-- [ ] Check the quality of the suggested fix in the eval, and add unseen cases for a fair accuracy number
+- [x] Check the quality of the suggested fix in the eval (keyword check)
+- [ ] Add unseen test cases for a fair accuracy number, and improve fix quality (prompt, file context)
 - [ ] pytest suite (CI step and 2 API tests exist; suite not yet expanded)
