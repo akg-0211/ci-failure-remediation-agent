@@ -1,0 +1,6 @@
+{
+  "category": "dockerfile_error",
+  "root_cause": "In sample_app/Dockerfile line 7, uvicorn is started with --host 127.0.0.1, so it only accepts connections from inside the container. The published port 8000 cannot reach it from the CI runner, and the curl smoke test fails.",
+  "fix": "In sample_app/Dockerfile line 7, change '--host 127.0.0.1' to '--host 0.0.0.0' in the CMD.",
+  "fix_must_mention": ["Dockerfile", "0.0.0.0"]
+}
