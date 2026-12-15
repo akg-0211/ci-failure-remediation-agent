@@ -33,7 +33,7 @@ def shorten(line: str) -> str:
     return line[:HEAD_CHARS] + " ...[truncated]... " + line[-TAIL_CHARS:]
 
 
-def extract_error_section(log: str, context: int = 5, max_chars: int = 6000) -> str:
+def extract_error_section(log: str, context: int = 10, max_chars: int = 6000) -> str:
     """Keep only the lines around errors, so the model reads less noise."""
     lines = log.splitlines()
     # remove GitHub timestamps like 2026-11-13T22:10:01.1234567Z
