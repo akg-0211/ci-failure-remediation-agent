@@ -7,7 +7,7 @@ import requests
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen3"
-TIMEOUT = 120         # seconds to wait for the model on one call
+TIMEOUT = 300         # seconds to wait for the model on one call
 HEAD_CHARS = 250      # from a very long line, keep this many characters from the start...
 TAIL_CHARS = 250      # ...and this many from the end
 MAX_RETRIES = 2       # how many times to re-ask the model if its answer has the wrong shape
