@@ -16,7 +16,7 @@ jobs:
 
       - name: Run tests
         run: |
-          pip install -r sample_app/requirements.txt pytest httpx
+          pip install -r sample_app/requirements.txt pytest
           python -m pytest sample_app -q      
 
       - name: Build Docker image
