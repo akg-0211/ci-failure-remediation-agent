@@ -10,9 +10,14 @@ DEFAULT_RUNS = 3
 
 
 def fix_ok(result: dict, must_mention: list) -> bool:
-    """The suggested fix must contain every required token (case-insensitive)."""
+    """Every required token must appear in the suggested fix (case-insensitive).
+    A token written as a list means 'any one of these is enough'."""
     fix = str(result.get("fix", "")).lower()
-    return all(token.lower() in fix for token in must_mention)
+    for token in must_mention:
+        options = token if isinstance(token, list) else [token]
+        if not any(o.lower() in fix for o in options):
+            return False
+    return True
 
 
 def main():
