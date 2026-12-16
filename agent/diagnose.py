@@ -33,12 +33,28 @@ def shorten(line: str) -> str:
     return line[:HEAD_CHARS] + " ...[truncated]... " + line[-TAIL_CHARS:]
 
 
+def clean_noise(lines: list) -> list:
+    """Drop GitHub's env:/shell: blocks. They repeat in every step and push the real error far away."""
+    out, in_env = [], False
+    for l in lines:
+        if l.strip() == "env:":
+            in_env = True
+            continue
+        if in_env and re.match(r"^\s{2}\S+: ", l):
+            continue
+        in_env = False
+        if l.startswith("shell: "):
+            continue
+        out.append(l)
+    return out
+
+
 def extract_error_section(log: str, context: int = 10, max_chars: int = 6000) -> str:
-    """Keep only the lines around errors, so the model reads less noise."""
+    """Keep the lines around errors, plus everything the failing step's follow-up printed."""
     lines = log.splitlines()
     # remove GitHub timestamps like 2026-11-13T22:10:01.1234567Z
     lines = [re.sub(r"^\d{4}-\d{2}-\d{2}T\S+Z\s?", "", l) for l in lines]
-    lines = [shorten(l) for l in lines]
+    lines = clean_noise([shorten(l) for l in lines])
     keywords = ("error", "exception", "traceback", "failed", "not found")
     hits = [i for i, l in enumerate(lines) if any(k in l.lower() for k in keywords)]
     if not hits:
@@ -46,9 +62,14 @@ def extract_error_section(log: str, context: int = 10, max_chars: int = 6000) ->
     keep = set()
     for i in hits:
         keep.update(range(max(0, i - context), min(len(lines), i + context + 1)))
+    # everything after the last ##[error] (up to "Post job cleanup") is usually the container logs,
+    # which is where the real cause is printed
+    errors = [i for i, l in enumerate(lines) if l.startswith("##[error]")]
+    if errors:
+        end = next((i for i in range(errors[-1], len(lines)) if lines[i].startswith("Post job cleanup")), len(lines))
+        keep.update(range(errors[-1], end))
     section = "\n".join(lines[i] for i in sorted(keep))
     return section[-max_chars:]
-
 
 def redact(text: str) -> str:
     """Hide tokens and passwords before the log goes to any model."""
