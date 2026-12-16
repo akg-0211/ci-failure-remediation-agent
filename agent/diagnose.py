@@ -98,7 +98,7 @@ def call_model(messages: list) -> str:
         "format": "json",
         "options": {"temperature": 0},
     }
-    resp = requests.post(OLLAMA_URL, json=payload, timeout=300)
+    resp = requests.post(OLLAMA_URL, json=payload, timeout=120)
     resp.raise_for_status()
     return resp.json()["message"]["content"]
 

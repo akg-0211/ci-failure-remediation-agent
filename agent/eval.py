@@ -1,5 +1,6 @@
 import json
 import sys
+import time
 from pathlib import Path
 
 from diagnose import diagnose
@@ -15,9 +16,20 @@ def fix_ok(result: dict, must_mention: list) -> bool:
 
 
 def main():
-    runs = int(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_RUNS
+    # usage: python agent/eval.py [runs] [case numbers...]
+    #   python agent/eval.py 3          all cases, 3 runs each
+    #   python agent/eval.py 1 04 11    only cases 04 and 11, 1 run each
+    args = sys.argv[1:]
+    runs = int(args[0]) if args else DEFAULT_RUNS
+    wanted = args[1:]
+    cases = sorted(p for p in FAILURES.iterdir()
+                   if p.is_dir() and (not wanted or p.name[:2] in wanted))
+    if not cases:
+        print(f"No case matches {wanted}")
+        return
+
+    started = time.time()
     total_runs = cat_hits = full_hits = full_cases = 0
-    cases = sorted(p for p in FAILURES.iterdir() if p.is_dir())
 
     print(f"{'case':<28}{'category':<10}{'full (cat+fix)'}")
     for case in cases:
@@ -44,6 +56,7 @@ def main():
     print(f"Category accuracy        : {cat_hits}/{total_runs} = {100 * cat_hits / total_runs:.0f}%")
     print(f"Full accuracy (cat + fix): {full_hits}/{total_runs} = {100 * full_hits / total_runs:.0f}%")
     print(f"Cases fully right in all {runs} runs: {full_cases}/{len(cases)}")
+    print(f"Time: {(time.time() - started) / 60:.1f} min")
 
 
 if __name__ == "__main__":
