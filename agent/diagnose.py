@@ -7,10 +7,12 @@ import requests
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen3"
+TIMEOUT = 120         # seconds to wait for the model on one call
 HEAD_CHARS = 250      # from a very long line, keep this many characters from the start...
 TAIL_CHARS = 250      # ...and this many from the end
 MAX_RETRIES = 2       # how many times to re-ask the model if its answer has the wrong shape
-REQUIRED_KEYS = {"category", "root_cause", "fix", "confidence"}
+REQUIRED_KEYS = {"evidence", "category", "root_cause", "file", "change", "confidence"}
+TEXT_KEYS = ("evidence", "root_cause", "file", "change")
 
 CATEGORIES = ["missing_dependency", "import_typo", "syntax_error",
               "port_mismatch", "dockerfile_error", "dependency_version_error",
@@ -20,9 +22,11 @@ SYSTEM_PROMPT = f"""You are a CI/CD failure diagnosis assistant.
 You will be given the relevant part of a failed GitHub Actions log for a Python FastAPI app built with Docker.
 Find the root cause and suggest the smallest fix.
 Reply ONLY with JSON in this exact shape:
-{{"category": one of {CATEGORIES},
+{{"evidence": "one line copied exactly from the log that shows the cause",
+ "category": one of {CATEGORIES},
  "root_cause": "one or two sentences",
- "fix": "the exact change to make, naming the file",
+ "file": "the repository file that must be edited (a file name, not a log)",
+ "change": "the exact change to make in that file",
  "confidence": a number between 0 and 1}}"""
 
 
@@ -71,6 +75,7 @@ def extract_error_section(log: str, context: int = 10, max_chars: int = 6000) ->
     section = "\n".join(lines[i] for i in sorted(keep))
     return section[-max_chars:]
 
+
 def redact(text: str) -> str:
     """Hide tokens and passwords before the log goes to any model."""
     text = re.sub(r"gh[pousr]_[A-Za-z0-9]{20,}", "[REDACTED_GITHUB_TOKEN]", text)
@@ -79,11 +84,12 @@ def redact(text: str) -> str:
 
 
 def is_valid(result) -> bool:
-    """The model's answer must have all 4 keys, a known category, and confidence between 0 and 1."""
+    """All keys present, a known category, non-empty text fields, confidence between 0 and 1."""
     return (
         isinstance(result, dict)
         and REQUIRED_KEYS <= result.keys()
         and result["category"] in CATEGORIES
+        and all(isinstance(result[k], str) and result[k].strip() for k in TEXT_KEYS)
         and isinstance(result["confidence"], (int, float))
         and 0 <= result["confidence"] <= 1
     )
@@ -98,7 +104,7 @@ def call_model(messages: list) -> str:
         "format": "json",
         "options": {"temperature": 0},
     }
-    resp = requests.post(OLLAMA_URL, json=payload, timeout=120)
+    resp = requests.post(OLLAMA_URL, json=payload, timeout=TIMEOUT)
     resp.raise_for_status()
     return resp.json()["message"]["content"]
 
@@ -120,14 +126,17 @@ def diagnose(log_text: str) -> dict:
         except json.JSONDecodeError:
             result = None
         if is_valid(result):
+            result["fix"] = f"In {result['file']}: {result['change']}"
             return result
         print(f"[retry {attempt + 1}/{MAX_RETRIES}] invalid model output: {raw[:120]!r}", file=sys.stderr)
         messages.append({"role": "assistant", "content": raw})
         messages.append({"role": "user", "content": (
             "Your reply did not match the required JSON shape. Reply ONLY with JSON with exactly these keys: "
-            f"category (one of {CATEGORIES}), root_cause, fix, confidence (0 to 1)."
+            f"evidence, category (one of {CATEGORIES}), root_cause, file, change, confidence (0 to 1)."
         )})
-    return {"category": "other", "root_cause": "model never returned valid JSON", "fix": "", "confidence": 0.0}
+    return {"evidence": "", "category": "other", "root_cause": "model never returned valid JSON",
+            "file": "", "change": "", "fix": "", "confidence": 0.0}
+
 
 def main():
     case_dir = Path(sys.argv[1])
