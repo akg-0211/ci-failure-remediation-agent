@@ -23,7 +23,7 @@ jobs:
         run: docker build -t sample-app ./sample_app
 
       - name: Run container
-        run: docker run -d -p 8000:8000 --name app sample-app
+        run: docker run -d -p 8001:8000 --name app sample-app
 
       - name: Smoke test
         run: |
