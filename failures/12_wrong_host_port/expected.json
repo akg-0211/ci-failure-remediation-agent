@@ -1,0 +1,6 @@
+{
+  "category": "port_mismatch",
+  "root_cause": "In .github/workflows/ci.yml the container is started with -p 8001:8000, so the app's port 8000 is published on host port 8001. The smoke test curls localhost:8000, where nothing is listening, so curl fails with exit code 7.",
+  "fix": "In .github/workflows/ci.yml, in the Run container step, change '-p 8001:8000' to '-p 8000:8000'.",
+  "fix_must_mention": ["ci.yml", "8000:8000"]
+}

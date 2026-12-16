@@ -1,0 +1,411 @@
+2026-12-16T19:12:27.3279014Z Current runner version: '2.338.2'
+2026-12-16T19:12:27.3297075Z ##[group]Runner Image Provisioner
+2026-12-16T19:12:27.3297742Z Hosted Compute Agent
+2026-12-16T19:12:27.3298223Z Version: 20261111.635
+2026-12-16T19:12:27.3298711Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T19:12:27.3299252Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T19:12:27.3299759Z Worker ID: {c1c3822b-1133-4f08-8927-058a9b16dc14}
+2026-12-16T19:12:27.3300297Z Region: us-east-1
+2026-12-16T19:12:27.3300715Z Cloud: AWS
+2026-12-16T19:12:27.3301149Z ##[endgroup]
+2026-12-16T19:12:27.3302215Z ##[group]Operating System
+2026-12-16T19:12:27.3302685Z Ubuntu
+2026-12-16T19:12:27.3303085Z 26.04.1
+2026-12-16T19:12:27.3303463Z LTS
+2026-12-16T19:12:27.3303868Z ##[endgroup]
+2026-12-16T19:12:27.3304253Z ##[group]Runner Image
+2026-12-16T19:12:27.3304703Z Image: ubuntu-26.04
+2026-12-16T19:12:27.3305132Z Version: 20261129.15.1
+2026-12-16T19:12:27.3306281Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T19:12:27.3307407Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T19:12:27.3308128Z ##[endgroup]
+2026-12-16T19:12:27.3309008Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T19:12:27.3310989Z Contents: read
+2026-12-16T19:12:27.3311444Z Metadata: read
+2026-12-16T19:12:27.3311846Z Packages: read
+2026-12-16T19:12:27.3312261Z ##[endgroup]
+2026-12-16T19:12:27.3313869Z Secret source: Actions
+2026-12-16T19:12:27.3314586Z Cache mode: write
+2026-12-16T19:12:27.3315214Z Prepare workflow directory
+2026-12-16T19:12:27.3539319Z Prepare all required actions
+2026-12-16T19:12:27.3589901Z Getting action download info
+2026-12-16T19:12:27.6007386Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-16T19:12:29.5977784Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-16T19:12:29.8942807Z Complete job name: build
+2026-12-16T19:12:29.9590978Z ##[group]Run actions/checkout@v4
+2026-12-16T19:12:29.9591986Z with:
+2026-12-16T19:12:29.9592491Z   repository: akg-0211/ci-failure-remediation-agent
+2026-12-16T19:12:29.9596361Z   token: ***
+2026-12-16T19:12:29.9596819Z   ssh-strict: true
+2026-12-16T19:12:29.9597246Z   ssh-user: git
+2026-12-16T19:12:29.9597689Z   persist-credentials: true
+2026-12-16T19:12:29.9598203Z   clean: true
+2026-12-16T19:12:29.9598623Z   sparse-checkout-cone-mode: true
+2026-12-16T19:12:29.9599159Z   fetch-depth: 1
+2026-12-16T19:12:29.9599571Z   fetch-tags: false
+2026-12-16T19:12:29.9599996Z   show-progress: true
+2026-12-16T19:12:29.9600461Z   lfs: false
+2026-12-16T19:12:29.9600879Z   submodules: false
+2026-12-16T19:12:29.9601370Z   set-safe-directory: true
+2026-12-16T19:12:29.9601849Z   allow-unsafe-pr-checkout: false
+2026-12-16T19:12:29.9602550Z ##[endgroup]
+2026-12-16T19:12:32.5008307Z Syncing repository: akg-0211/ci-failure-remediation-agent
+2026-12-16T19:12:32.5010263Z ##[group]Getting Git version info
+2026-12-16T19:12:32.5011241Z Working directory is '/home/runner/work/ci-failure-remediation-agent/ci-failure-remediation-agent'
+2026-12-16T19:12:32.5012339Z [command]/usr/bin/git version
+2026-12-16T19:12:32.5014646Z git version 2.56.1
+2026-12-16T19:12:32.5033844Z ##[endgroup]
+2026-12-16T19:12:32.5039530Z Temporarily overriding HOME='/home/runner/work/_temp/f7eab121-d5d7-4aa1-a253-5c26ea24df4c' before making global git config changes
+2026-12-16T19:12:32.5040478Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T19:12:32.5042661Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-failure-remediation-agent/ci-failure-remediation-agent
+2026-12-16T19:12:32.5424781Z Deleting the contents of '/home/runner/work/ci-failure-remediation-agent/ci-failure-remediation-agent'
+2026-12-16T19:12:32.5427314Z ##[group]Initializing the repository
+2026-12-16T19:12:32.5430815Z [command]/usr/bin/git init /home/runner/work/ci-failure-remediation-agent/ci-failure-remediation-agent
+2026-12-16T19:12:32.6149449Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T19:12:32.6150170Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T19:12:32.6150683Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T19:12:32.6151128Z hint: call:
+2026-12-16T19:12:32.6151425Z hint:
+2026-12-16T19:12:32.6151776Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T19:12:32.6152099Z hint:
+2026-12-16T19:12:32.6152442Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T19:12:32.6153069Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T19:12:32.6153475Z hint:
+2026-12-16T19:12:32.6153755Z hint: 	git branch -m <name>
+2026-12-16T19:12:32.6154020Z hint:
+2026-12-16T19:12:32.6154407Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T19:12:32.6182137Z Initialized empty Git repository in /home/runner/work/ci-failure-remediation-agent/ci-failure-remediation-agent/.git/
+2026-12-16T19:12:32.6190801Z [command]/usr/bin/git remote add origin https://github.com/akg-0211/ci-failure-remediation-agent
+2026-12-16T19:12:32.6253547Z ##[endgroup]
+2026-12-16T19:12:32.6255605Z ##[group]Disabling automatic garbage collection
+2026-12-16T19:12:32.6256288Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T19:12:32.6276471Z ##[endgroup]
+2026-12-16T19:12:32.6276951Z ##[group]Setting up auth
+2026-12-16T19:12:32.6280861Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T19:12:32.6302215Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T19:12:33.0756037Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T19:12:33.0779941Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T19:12:33.0955947Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T19:12:33.0978984Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T19:12:33.1154618Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T19:12:33.1181784Z ##[endgroup]
+2026-12-16T19:12:33.1182449Z ##[group]Fetching the repository
+2026-12-16T19:12:33.1188330Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d77892590876378d0e0520711011609c6e512bf1:refs/remotes/origin/failure/12-wrong-host-port
+2026-12-16T19:12:33.4528147Z From https://github.com/akg-0211/ci-failure-remediation-agent
+2026-12-16T19:12:33.4528862Z  * [new ref]         d77892590876378d0e0520711011609c6e512bf1 -> origin/failure/12-wrong-host-port
+2026-12-16T19:12:33.4531564Z ##[endgroup]
+2026-12-16T19:12:33.4532016Z ##[group]Determining the checkout info
+2026-12-16T19:12:33.4533583Z ##[endgroup]
+2026-12-16T19:12:33.4538640Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T19:12:33.4604464Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T19:12:33.4606248Z ##[group]Checking out the ref
+2026-12-16T19:12:33.4610992Z [command]/usr/bin/git checkout --progress --force -B failure/12-wrong-host-port refs/remotes/origin/failure/12-wrong-host-port
+2026-12-16T19:12:33.4690762Z Switched to a new branch 'failure/12-wrong-host-port'
+2026-12-16T19:12:33.4700254Z branch 'failure/12-wrong-host-port' set up to track 'origin/failure/12-wrong-host-port'.
+2026-12-16T19:12:33.4704529Z ##[endgroup]
+2026-12-16T19:12:33.4738790Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T19:12:33.4754280Z d77892590876378d0e0520711011609c6e512bf1
+2026-12-16T19:12:33.4956700Z ##[group]Run actions/setup-python@v5
+2026-12-16T19:12:33.4957055Z with:
+2026-12-16T19:12:33.4957285Z   python-version: 3.11
+2026-12-16T19:12:33.4957553Z   check-latest: false
+2026-12-16T19:12:33.4959420Z   token: ***
+2026-12-16T19:12:33.4959640Z   update-environment: true
+2026-12-16T19:12:33.4959904Z   allow-prereleases: false
+2026-12-16T19:12:33.4960200Z   freethreaded: false
+2026-12-16T19:12:33.4960435Z ##[endgroup]
+2026-12-16T19:12:33.5970832Z ##[group]Installed versions
+2026-12-16T19:12:33.9490931Z (node:2292) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T19:12:33.9491628Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T19:12:33.9492085Z Successfully set up CPython (3.11.18)
+2026-12-16T19:12:33.9492595Z ##[endgroup]
+2026-12-16T19:12:33.9628783Z ##[group]Run pip install -r sample_app/requirements.txt pytest httpx
+2026-12-16T19:12:33.9629341Z [36;1mpip install -r sample_app/requirements.txt pytest httpx[0m
+2026-12-16T19:12:33.9629764Z [36;1mpython -m pytest sample_app -q      [0m
+2026-12-16T19:12:33.9985475Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:12:33.9986158Z env:
+2026-12-16T19:12:33.9986505Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:33.9986956Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T19:12:33.9987328Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:33.9987668Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:33.9988013Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:33.9988370Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T19:12:33.9988657Z ##[endgroup]
+2026-12-16T19:12:39.5387134Z Collecting pytest
+2026-12-16T19:12:39.5578733Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-16T19:12:39.5718036Z Collecting httpx
+2026-12-16T19:12:39.5746231Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-16T19:12:39.6213189Z Collecting fastapi (from -r sample_app/requirements.txt (line 1))
+2026-12-16T19:12:39.6248742Z   Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+2026-12-16T19:12:39.6446024Z Collecting uvicorn (from -r sample_app/requirements.txt (line 2))
+2026-12-16T19:12:39.6483210Z   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-16T19:12:39.6565583Z Collecting iniconfig>=2 (from pytest)
+2026-12-16T19:12:39.6595575Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-16T19:12:39.6700123Z Collecting packaging>=24 (from pytest)
+2026-12-16T19:12:39.6729912Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-16T19:12:39.6863240Z Collecting pluggy<2,>=1.6 (from pytest)
+2026-12-16T19:12:39.6895237Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-16T19:12:39.7025116Z Collecting pygments>=2.15 (from pytest)
+2026-12-16T19:12:39.7055531Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-16T19:12:39.7174882Z Collecting anyio (from httpx)
+2026-12-16T19:12:39.7208501Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-16T19:12:39.7333788Z Collecting certifi (from httpx)
+2026-12-16T19:12:39.7364046Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-16T19:12:39.7470198Z Collecting httpcore==1.* (from httpx)
+2026-12-16T19:12:39.7499744Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-16T19:12:39.7718081Z Collecting idna (from httpx)
+2026-12-16T19:12:39.7748014Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-16T19:12:39.7846485Z Collecting h11>=0.16 (from httpcore==1.*->httpx)
+2026-12-16T19:12:39.7878549Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-16T19:12:39.8070943Z Collecting starlette>=1.6.0 (from fastapi->-r sample_app/requirements.txt (line 1))
+2026-12-16T19:12:39.8104208Z   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+2026-12-16T19:12:39.8698211Z Collecting pydantic>=2.9.0 (from fastapi->-r sample_app/requirements.txt (line 1))
+2026-12-16T19:12:39.8891198Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-16T19:12:39.9042950Z Collecting typing-extensions>=4.13.0 (from fastapi->-r sample_app/requirements.txt (line 1))
+2026-12-16T19:12:39.9089636Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-16T19:12:39.9167948Z Collecting typing-inspection>=0.4.2 (from fastapi->-r sample_app/requirements.txt (line 1))
+2026-12-16T19:12:39.9217571Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-16T19:12:39.9293851Z Collecting annotated-doc>=0.0.2 (from fastapi->-r sample_app/requirements.txt (line 1))
+2026-12-16T19:12:39.9330743Z   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-12-16T19:12:39.9440691Z Collecting opentelemetry-api>=1.44.0 (from fastapi->-r sample_app/requirements.txt (line 1))
+2026-12-16T19:12:39.9470401Z   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+2026-12-16T19:12:39.9581768Z Collecting click>=7.0 (from uvicorn->-r sample_app/requirements.txt (line 2))
+2026-12-16T19:12:39.9612839Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-16T19:12:39.9718515Z Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi->-r sample_app/requirements.txt (line 1))
+2026-12-16T19:12:39.9748360Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-16T19:12:40.3837251Z Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi->-r sample_app/requirements.txt (line 1))
+2026-12-16T19:12:40.3882352Z   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-16T19:12:40.3977223Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-16T19:12:40.4064238Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-16T19:12:40.4116141Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-16T19:12:40.4158958Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-16T19:12:40.4204365Z Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+2026-12-16T19:12:40.4251648Z Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+2026-12-16T19:12:40.4297474Z Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-12-16T19:12:40.4337360Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-16T19:12:40.4381331Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-16T19:12:40.4431337Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-16T19:12:40.4471918Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-16T19:12:40.4521451Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-16T19:12:40.4565259Z Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+2026-12-16T19:12:40.4607751Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-16T19:12:40.4659597Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-16T19:12:40.4737297Z Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-16T19:12:40.5220538Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 141.5 MB/s  0:00:00
+2026-12-16T19:12:40.5256768Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-16T19:12:40.5309864Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-16T19:12:40.5412578Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 140.3 MB/s  0:00:00
+2026-12-16T19:12:40.5449413Z Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+2026-12-16T19:12:40.5500747Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-16T19:12:40.5546150Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-16T19:12:40.5591635Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-16T19:12:41.1534246Z Installing collected packages: typing-extensions, pygments, pluggy, packaging, iniconfig, idna, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pytest, pydantic-core, opentelemetry-api, httpcore, anyio, starlette, pydantic, httpx, fastapi
+2026-12-16T19:12:42.3825226Z 
+2026-12-16T19:12:42.3838873Z Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.168.1 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 opentelemetry-api-1.46.1 packaging-26.4 pluggy-1.7.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-9.2.0 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.58.0
+2026-12-16T19:12:42.3845064Z 
+2026-12-16T19:12:42.3845586Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-16T19:12:42.3846230Z [notice] To update, run: pip install --upgrade pip
+2026-12-16T19:12:43.7781048Z ..                                                                       [100%]
+2026-12-16T19:12:43.7782066Z =============================== warnings summary ===============================
+2026-12-16T19:12:43.7782567Z ../../../../../opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/testclient.py:1
+2026-12-16T19:12:43.7783420Z   /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+2026-12-16T19:12:43.7784144Z     from starlette.testclient import TestClient as TestClient  # noqa
+2026-12-16T19:12:43.7784404Z 
+2026-12-16T19:12:43.7784625Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-12-16T19:12:43.7785574Z 2 passed, 1 warning in 0.33s
+2026-12-16T19:12:43.8392939Z ##[group]Run docker build -t sample-app ./sample_app
+2026-12-16T19:12:43.8393308Z [36;1mdocker build -t sample-app ./sample_app[0m
+2026-12-16T19:12:43.8411431Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:12:43.8411787Z env:
+2026-12-16T19:12:43.8412081Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:43.8412496Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T19:12:43.8412927Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:43.8413277Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:43.8413610Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:43.8413959Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T19:12:43.8414274Z ##[endgroup]
+2026-12-16T19:12:50.7675610Z #0 building with "default" instance using docker driver
+2026-12-16T19:12:50.7676053Z 
+2026-12-16T19:12:50.7676337Z #1 [internal] load build definition from Dockerfile
+2026-12-16T19:12:50.7676786Z #1 transferring dockerfile: 236B done
+2026-12-16T19:12:50.7677069Z #1 DONE 0.0s
+2026-12-16T19:12:50.7677189Z 
+2026-12-16T19:12:50.7677370Z #2 [auth] library/python:pull token for registry-1.docker.io
+2026-12-16T19:12:50.7677753Z #2 DONE 0.0s
+2026-12-16T19:12:50.7677895Z 
+2026-12-16T19:12:50.7678069Z #3 [internal] load metadata for docker.io/library/python:3.11-slim
+2026-12-16T19:12:50.9186449Z #3 DONE 0.3s
+2026-12-16T19:12:51.0298640Z 
+2026-12-16T19:12:51.0302006Z #4 [internal] load .dockerignore
+2026-12-16T19:12:51.0314021Z #4 transferring context: 62B done
+2026-12-16T19:12:51.0314468Z #4 DONE 0.0s
+2026-12-16T19:12:51.0314624Z 
+2026-12-16T19:12:51.0314773Z #5 [internal] load build context
+2026-12-16T19:12:51.0315134Z #5 transferring context: 964B done
+2026-12-16T19:12:51.0315506Z #5 DONE 0.0s
+2026-12-16T19:12:51.0315660Z 
+2026-12-16T19:12:51.0316368Z #6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+2026-12-16T19:12:51.0317171Z #6 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 done
+2026-12-16T19:12:51.0317901Z #6 sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 248B / 248B 0.0s done
+2026-12-16T19:12:51.0318491Z #6 sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 1.29MB / 1.29MB 0.1s done
+2026-12-16T19:12:51.1303275Z #6 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 14.47MB / 14.47MB 0.2s done
+2026-12-16T19:12:51.1303969Z #6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 11.53MB / 29.84MB 0.2s
+2026-12-16T19:12:51.2584059Z #6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 26.21MB / 29.84MB 0.3s
+2026-12-16T19:12:51.4505561Z #6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.3s done
+2026-12-16T19:12:51.4506466Z #6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+2026-12-16T19:12:51.6870650Z #6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.4s done
+2026-12-16T19:12:51.6871460Z #6 DONE 0.8s
+2026-12-16T19:12:51.8707900Z 
+2026-12-16T19:12:51.8709211Z #6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+2026-12-16T19:12:51.8710430Z #6 extracting sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 0.0s done
+2026-12-16T19:12:51.8711332Z #6 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808
+2026-12-16T19:12:51.9256337Z #6 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 0.2s done
+2026-12-16T19:12:51.9256878Z #6 DONE 1.0s
+2026-12-16T19:12:52.0429254Z 
+2026-12-16T19:12:52.0430285Z #6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+2026-12-16T19:12:52.0431281Z #6 extracting sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea done
+2026-12-16T19:12:52.0431716Z #6 DONE 1.0s
+2026-12-16T19:12:52.0431864Z 
+2026-12-16T19:12:52.0431944Z #7 [2/5] WORKDIR /app
+2026-12-16T19:12:52.0432274Z #7 DONE 0.1s
+2026-12-16T19:12:52.2012561Z 
+2026-12-16T19:12:52.2013278Z #8 [3/5] COPY requirements.txt .
+2026-12-16T19:12:52.2013644Z #8 DONE 0.0s
+2026-12-16T19:12:52.2013787Z 
+2026-12-16T19:12:52.2014000Z #9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+2026-12-16T19:12:53.2039284Z #9 1.153 Collecting fastapi (from -r requirements.txt (line 1))
+2026-12-16T19:12:53.3172163Z #9 1.168   Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+2026-12-16T19:12:53.3173104Z #9 1.195 Collecting uvicorn (from -r requirements.txt (line 2))
+2026-12-16T19:12:53.3173736Z #9 1.198   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-16T19:12:53.3174332Z #9 1.244 Collecting starlette>=1.6.0 (from fastapi->-r requirements.txt (line 1))
+2026-12-16T19:12:53.3175033Z #9 1.247   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+2026-12-16T19:12:53.3175894Z #9 1.267 Collecting anyio>=4.1.0 (from fastapi->-r requirements.txt (line 1))
+2026-12-16T19:12:53.4205111Z #9 1.270   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-16T19:12:53.4205744Z #9 1.366 Collecting pydantic>=2.9.0 (from fastapi->-r requirements.txt (line 1))
+2026-12-16T19:12:53.4206454Z #9 1.370   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-16T19:12:53.5328723Z #9 1.374      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 58.2 MB/s eta 0:00:00
+2026-12-16T19:12:53.5329746Z #9 1.394 Collecting typing-extensions>=4.13.0 (from fastapi->-r requirements.txt (line 1))
+2026-12-16T19:12:53.5330250Z #9 1.397   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-16T19:12:53.5330772Z #9 1.406 Collecting typing-inspection>=0.4.2 (from fastapi->-r requirements.txt (line 1))
+2026-12-16T19:12:53.5331285Z #9 1.409   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-16T19:12:53.5331718Z #9 1.417 Collecting annotated-doc>=0.0.2 (from fastapi->-r requirements.txt (line 1))
+2026-12-16T19:12:53.5332172Z #9 1.420   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-12-16T19:12:53.5332609Z #9 1.458 Collecting opentelemetry-api>=1.44.0 (from fastapi->-r requirements.txt (line 1))
+2026-12-16T19:12:53.5333061Z #9 1.461   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+2026-12-16T19:12:53.5333721Z #9 1.482 Collecting click>=7.0 (from uvicorn->-r requirements.txt (line 2))
+2026-12-16T19:12:53.7374451Z #9 1.485   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-16T19:12:53.7375207Z #9 1.494 Collecting h11>=0.8 (from uvicorn->-r requirements.txt (line 2))
+2026-12-16T19:12:53.7376211Z #9 1.497   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-16T19:12:53.7376924Z #9 1.513 Collecting idna>=2.8 (from anyio>=4.1.0->fastapi->-r requirements.txt (line 1))
+2026-12-16T19:12:53.7377623Z #9 1.515   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-16T19:12:53.7378357Z #9 1.533 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi->-r requirements.txt (line 1))
+2026-12-16T19:12:53.7379133Z #9 1.536   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-16T19:12:54.1808776Z #9 2.130 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi->-r requirements.txt (line 1))
+2026-12-16T19:12:54.2832438Z #9 2.133   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-16T19:12:54.2833214Z #9 2.161 Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+2026-12-16T19:12:54.2834025Z #9 2.162    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 164.3/164.3 kB 621.9 MB/s eta 0:00:00
+2026-12-16T19:12:54.2834595Z #9 2.172 Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+2026-12-16T19:12:54.2835186Z #9 2.173    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.6/89.6 kB 622.7 MB/s eta 0:00:00
+2026-12-16T19:12:54.2836291Z #9 2.176 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-12-16T19:12:54.2836703Z #9 2.178 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-16T19:12:54.2837137Z #9 2.180    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 665.4 MB/s eta 0:00:00
+2026-12-16T19:12:54.2837554Z #9 2.182 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-16T19:12:54.2837997Z #9 2.184    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 648.1 MB/s eta 0:00:00
+2026-12-16T19:12:54.2838359Z #9 2.189 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-16T19:12:54.2838709Z #9 2.194 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+2026-12-16T19:12:54.2839133Z #9 2.195    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.4/65.4 kB 580.6 MB/s eta 0:00:00
+2026-12-16T19:12:54.2839521Z #9 2.198 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-16T19:12:54.2839953Z #9 2.201    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 251.4 MB/s eta 0:00:00
+2026-12-16T19:12:54.2840459Z #9 2.204 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-16T19:12:54.2840962Z #9 2.218    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 165.4 MB/s eta 0:00:00
+2026-12-16T19:12:54.2841308Z #9 2.221 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+2026-12-16T19:12:54.2841734Z #9 2.222    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 622.3 MB/s eta 0:00:00
+2026-12-16T19:12:54.2842136Z #9 2.225 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-16T19:12:54.2842564Z #9 2.226    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 507.2 MB/s eta 0:00:00
+2026-12-16T19:12:54.2842941Z #9 2.233 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-16T19:12:54.5128130Z #9 2.236 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-16T19:12:54.5128556Z #9 2.239 Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-16T19:12:54.5129464Z #9 2.240    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 585.2 MB/s eta 0:00:00
+2026-12-16T19:12:54.5130179Z #9 2.312 Installing collected packages: typing-extensions, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, anyio, starlette, pydantic, fastapi
+2026-12-16T19:12:54.9285116Z #9 2.878 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.168.1 h11-0.16.0 idna-3.22 opentelemetry-api-1.46.1 pydantic-2.14.4 pydantic-core-2.50.5 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.58.0
+2026-12-16T19:12:55.1261145Z #9 2.878 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+2026-12-16T19:12:55.1262853Z #9 2.925 
+2026-12-16T19:12:55.1263451Z #9 2.925 [notice] A new release of pip is available: 24.0 -> 26.3.1
+2026-12-16T19:12:55.1264274Z #9 2.925 [notice] To update, run: pip install --upgrade pip
+2026-12-16T19:12:55.2030782Z #9 DONE 3.2s
+2026-12-16T19:12:55.3679647Z 
+2026-12-16T19:12:55.3680710Z #10 [5/5] COPY . .
+2026-12-16T19:12:55.3681087Z #10 DONE 0.0s
+2026-12-16T19:12:55.3681445Z 
+2026-12-16T19:12:55.3681619Z #11 exporting to image
+2026-12-16T19:12:55.3681996Z #11 exporting layers
+2026-12-16T19:12:56.0069344Z #11 exporting layers 0.8s done
+2026-12-16T19:12:56.1706691Z #11 exporting manifest sha256:fd8c741420bedb068f446a7e92d1d7cbb21cefe0b8d2b41351197af2b62edfee done
+2026-12-16T19:12:56.1707425Z #11 exporting config sha256:39d1bc485a13ac95aeeb2a15728a3e66dd7e24792663faf18b869949ef4008bb done
+2026-12-16T19:12:56.1707994Z #11 exporting attestation manifest sha256:2fc551dbe0e0e33bc055c12eb7ee7bbea109fc452eb6f75b41b82c20e712da6b done
+2026-12-16T19:12:56.1708654Z #11 exporting manifest list sha256:8c32a290000839d822f4e4040945bf56126d845a68db17514bb59f56b5bedad7 done
+2026-12-16T19:12:56.1709363Z #11 naming to docker.io/library/sample-app:latest done
+2026-12-16T19:12:56.1709683Z #11 unpacking to docker.io/library/sample-app:latest
+2026-12-16T19:12:56.1799840Z #11 unpacking to docker.io/library/sample-app:latest 0.2s done
+2026-12-16T19:12:56.2150984Z #11 DONE 1.0s
+2026-12-16T19:12:56.2217610Z ##[group]Run docker run -d -p 8001:8000 --name app sample-app
+2026-12-16T19:12:56.2218060Z [36;1mdocker run -d -p 8001:8000 --name app sample-app[0m
+2026-12-16T19:12:56.2237685Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:12:56.2237959Z env:
+2026-12-16T19:12:56.2238246Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:56.2238660Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T19:12:56.2239035Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:56.2239385Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:56.2239724Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:56.2240093Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T19:12:56.2240414Z ##[endgroup]
+2026-12-16T19:12:56.2823873Z e8b4f87ceea820ceaae86fdecea89aeb5b28ee6d40cb6af42e73d403f98cba86
+2026-12-16T19:12:57.1430469Z ##[group]Run sleep 5
+2026-12-16T19:12:57.1430872Z [36;1msleep 5[0m
+2026-12-16T19:12:57.1431222Z [36;1mcurl --fail http://localhost:8000/[0m
+2026-12-16T19:12:57.1456401Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:12:57.1457040Z env:
+2026-12-16T19:12:57.1457485Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:57.1458021Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T19:12:57.1458559Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:57.1459048Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:57.1459531Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:12:57.1460102Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T19:12:57.1460529Z ##[endgroup]
+2026-12-16T19:13:02.1591590Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-16T19:13:02.1592499Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-16T19:13:02.1592748Z 
+2026-12-16T19:13:02.1592932Z   0      0   0      0   0      0      0      0                              0
+2026-12-16T19:13:02.1593452Z curl: (7) Failed to connect to localhost port 8000 after 0 ms: Could not connect to server
+2026-12-16T19:13:02.1610240Z ##[error]Process completed with exit code 7.
+2026-12-16T19:13:02.1651834Z ##[group]Run docker logs app
+2026-12-16T19:13:02.1652128Z [36;1mdocker logs app[0m
+2026-12-16T19:13:02.1669095Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:13:02.1669369Z env:
+2026-12-16T19:13:02.1669646Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:13:02.1670027Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T19:13:02.1670445Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:13:02.1670789Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:13:02.1671126Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T19:13:02.1671481Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T19:13:02.1671772Z ##[endgroup]
+2026-12-16T19:13:02.1822327Z INFO:     Started server process [1]
+2026-12-16T19:13:02.1822691Z INFO:     Waiting for application startup.
+2026-12-16T19:13:02.1823097Z INFO:     Application startup complete.
+2026-12-16T19:13:02.1823601Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-16T19:13:02.1929911Z Post job cleanup.
+2026-12-16T19:13:02.2581061Z [command]/usr/bin/git version
+2026-12-16T19:13:02.2616303Z git version 2.56.1
+2026-12-16T19:13:02.2646600Z Temporarily overriding HOME='/home/runner/work/_temp/51852b90-41bd-4078-8f79-36b1f64eb05a' before making global git config changes
+2026-12-16T19:13:02.2647488Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T19:13:02.2651623Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-failure-remediation-agent/ci-failure-remediation-agent
+2026-12-16T19:13:02.2683234Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T19:13:02.2706877Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T19:13:02.2925693Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T19:13:02.2943963Z http.https://github.com/.extraheader
+2026-12-16T19:13:02.2952171Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T19:13:02.2981457Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T19:13:02.3174031Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T19:13:02.3197637Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T19:13:02.3493092Z Cleaning up orphan processes
+2026-12-16T19:13:02.3784080Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
