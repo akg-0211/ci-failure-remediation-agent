@@ -1,0 +1,6 @@
+{
+  "category": "missing_dependency",
+  "root_cause": "The pytest install step in .github/workflows/ci.yml no longer installs httpx, which Starlette's TestClient needs, so pytest fails while collecting sample_app/test_main.py.",
+  "fix": "In .github/workflows/ci.yml, add 'httpx' back to the 'pip install' line of the Run tests step (adding it to sample_app/requirements.txt would also work).",
+  "fix_must_mention": ["httpx", ["ci.yml", "requirements.txt"]]
+}
