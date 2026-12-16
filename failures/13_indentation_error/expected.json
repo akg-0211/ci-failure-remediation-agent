@@ -1,0 +1,6 @@
+{
+  "category": "syntax_error",
+  "root_cause": "In sample_app/main.py the return statement of the add function is not indented, so Python raises IndentationError: expected an indented block after function definition on line 9, and pytest cannot import the app.",
+  "fix": "In sample_app/main.py, indent the return line under 'def add' (add 4 spaces before 'return').",
+  "fix_must_mention": ["main.py", "indent"]
+}
