@@ -1,0 +1,2 @@
+fastapi==99.0.0
+uvicorn
