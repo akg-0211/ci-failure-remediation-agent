@@ -3,7 +3,7 @@ import sys
 import time
 from pathlib import Path
 
-from diagnose import diagnose
+from diagnose import diagnose, load_files
 
 FAILURES = Path(__file__).resolve().parent.parent / "failures"
 DEFAULT_RUNS = 3
@@ -44,7 +44,8 @@ def main():
         expected = json.loads((case / "expected.json").read_text(encoding="utf-8"))
         must = expected.get("fix_must_mention", [])
 
-        results = [diagnose(log) for _ in range(runs)]
+        files = load_files(case)
+        results = [diagnose(log, files) for _ in range(runs)]
         cat = [r["category"] == expected["category"] for r in results]
         full = [c and fix_ok(r, must) for c, r in zip(cat, results)]
 

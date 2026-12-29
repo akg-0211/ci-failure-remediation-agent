@@ -7,10 +7,12 @@ import requests
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen3"
-TIMEOUT = 300         # seconds to wait for the model on one call
+TIMEOUT = 300         # seconds to wait for the model on one call (CPU is slow)
+NUM_CTX = 8192        # context window; log + repo files + answer must fit
 HEAD_CHARS = 250      # from a very long line, keep this many characters from the start...
 TAIL_CHARS = 250      # ...and this many from the end
 MAX_RETRIES = 2       # how many times to re-ask the model if its answer has the wrong shape
+FILE_NAMES = ("Dockerfile", "ci.yml", "main.py", "requirements.txt")
 REQUIRED_KEYS = {"evidence", "category", "root_cause", "file", "change", "confidence"}
 TEXT_KEYS = ("evidence", "root_cause", "file", "change")
 
@@ -20,6 +22,8 @@ CATEGORIES = ["missing_dependency", "import_typo", "syntax_error",
 
 SYSTEM_PROMPT = f"""You are a CI/CD failure diagnosis assistant.
 You will be given the relevant part of a failed GitHub Actions log for a Python FastAPI app built with Docker.
+You may also be given the repository files (Dockerfile, ci.yml, main.py, requirements.txt) as they were when the build failed.
+The cause can be in those files and not in the log, so compare the log with the files.
 Find the root cause and suggest the smallest fix.
 Reply ONLY with JSON in this exact shape:
 {{"evidence": "one line copied exactly from the log that shows the cause",
@@ -77,10 +81,26 @@ def extract_error_section(log: str, context: int = 10, max_chars: int = 6000) ->
 
 
 def redact(text: str) -> str:
-    """Hide tokens and passwords before the log goes to any model."""
+    """Hide tokens and passwords before the text goes to any model."""
     text = re.sub(r"gh[pousr]_[A-Za-z0-9]{20,}", "[REDACTED_GITHUB_TOKEN]", text)
     text = re.sub(r"(?i)(api[_-]?key|token|secret|password)\s*[=:]\s*\S+", r"\1=[REDACTED]", text)
     return text
+
+
+def load_files(case_dir) -> dict:
+    """Read the repository files saved for one case (failures/NN_x/files/). Missing files are skipped."""
+    folder = Path(case_dir) / "files"
+    files = {}
+    for name in FILE_NAMES:
+        path = folder / name
+        if path.exists():
+            files[name] = path.read_text(encoding="utf-8", errors="replace")
+    return files
+
+
+def format_files(files: dict) -> str:
+    """Turn {name: content} into labelled text blocks for the prompt (secrets redacted)."""
+    return "\n\n".join(f"--- {name} ---\n{redact(text).rstrip()}" for name, text in files.items())
 
 
 def is_valid(result) -> bool:
@@ -102,18 +122,21 @@ def call_model(messages: list) -> str:
         "stream": False,
         "think": False,
         "format": "json",
-        "options": {"temperature": 0},
+        "options": {"temperature": 0, "num_ctx": NUM_CTX},
     }
     resp = requests.post(OLLAMA_URL, json=payload, timeout=TIMEOUT)
     resp.raise_for_status()
     return resp.json()["message"]["content"]
 
 
-def diagnose(log_text: str) -> dict:
+def diagnose(log_text: str, files: dict = None) -> dict:
     section = redact(extract_error_section(log_text))
+    user_text = f"Failed CI log:\n{section}"
+    if files:
+        user_text += f"\n\nRepository files when the build failed:\n{format_files(files)}"
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"Failed CI log:\n{section}"},
+        {"role": "user", "content": user_text},
     ]
     for attempt in range(MAX_RETRIES + 1):
         try:
@@ -141,7 +164,7 @@ def diagnose(log_text: str) -> dict:
 def main():
     case_dir = Path(sys.argv[1])
     log_text = (case_dir / "log.txt").read_text(encoding="utf-8", errors="ignore")
-    result = diagnose(log_text)
+    result = diagnose(log_text, load_files(case_dir))
     print(json.dumps(result, indent=2))
 
     expected_file = case_dir / "expected.json"
