@@ -77,7 +77,7 @@ Example output (real run on case 01; wording varies between runs):
 
 ## Failure cases
 
-Eleven reproducible failures, each injected into the sample app on its own branch (`failure/NN-...`). Results are from 3 runs per case.
+Fourteen reproducible failures, each injected into the sample app on its own branch (`failure/NN-...`). Results are from 3 runs per case. Cases 12-14 are held-out: they were written after all tuning, and each label was committed before the agent was ever run on that case.
 
 | # | Case | Expected category | Category | Fix check |
 |---|------|-------------------|----------|-----------|
@@ -92,8 +92,13 @@ Eleven reproducible failures, each injected into the sample app on its own branc
 | 09 | `CMD main:ap` instead of `main:app` | dockerfile_error | 0/3 | 0/3 |
 | 10 | `/add` returns `a - b`, pytest fails | test_failure | 3/3 | 3/3 |
 | 11 | uvicorn bound to `127.0.0.1` in the container | dockerfile_error | 0/3 | 0/3 |
+| 12 | `-p 8001:8000` in `ci.yml` (held-out) | port_mismatch | 3/3 | 0/3 |
+| 13 | `return` not indented under `def add` (held-out) | syntax_error | 3/3 | 3/3 |
+| 14 | `httpx` removed from the pytest install step (held-out) | missing_dependency | 0/3 | 0/3 |
 
 Case 08 has more than one valid fix. The agent suggests a default value in `main.py`; the label expects `-e APP_ENV=test` in `ci.yml`. The keyword check marks the valid alternative as wrong.
+
+In cases 12 and 14 the bug is in `ci.yml`, but the agent blames the Dockerfile every time.
 
 ## Evaluation
 
@@ -102,27 +107,31 @@ python agent/eval.py 3                 # run every case 3 times
 python agent/eval.py 3 06 07 08        # run only some cases
 ```
 
-Result on 11 cases x 3 runs (33 diagnoses):
+The script reports the dev set (cases 01-11) and the held-out set (12-14) separately. Case 11 counts as dev because it was inspected during experiments.
 
-- Category accuracy: **27/33 (82%)**
-- Full accuracy (category is right and the suggested fix names the right file and token): **24/33 (73%)**, 8/11 cases fully right in all 3 runs
+| Set | Cases | Category accuracy | Full accuracy (category and fix) | Cases right in all 3 runs |
+|-----|-------|-------------------|----------------------------------|---------------------------|
+| Dev (01-11) | 11 | 27/33 = 82% | 24/33 = 73% | 8/11 |
+| Held-out (12-14) | 3 | 6/9 = 67% | 3/9 = 33% | 1/3 |
+| All | 14 | 33/42 = 79% | 27/42 = 64% | 9/14 |
 
-The fix check is a keyword filter: each `expected.json` lists tokens (for example `ci.yml`, `APP_ENV`) that the suggested fix must mention. It catches vague or wrong-target fixes, but it cannot tell whether a fix points in the right direction, and it is unfair when several fixes are valid.
+Full accuracy means the category is right and the suggested fix names the right file and token. The fix check is a keyword filter: each `expected.json` lists tokens (for example `ci.yml`, `APP_ENV`) that the suggested fix must mention. A token written as a list means any one of them is enough (case 14). The check catches vague or wrong-target fixes, but it cannot tell whether a fix points in the right direction, and it is unfair when several fixes are valid.
 
 History:
-- With a 5-line context window around each error, cases 01-10 scored 24/30 (80%). In case 04 the line that names the cause (`Uvicorn running on http://0.0.0.0:8080`) sat 8 lines after the error and was cut off. Widening the window to 10 lines gave 30/30 category, but only 15/30 full accuracy once the fix check was added.
-- Case 11 was added later. The old pipeline scored 0/3 on it, so the same pipeline on 11 cases is 30/33 category (91%) and 15/33 full (45%).
-- Stripping the `env:` noise and keeping everything after the last `##[error]` put the right line in front of the model for case 11, but the model still gave the wrong category: it was a reasoning gap, not a missing-evidence problem. On its own this change did not help (full accuracy 10/33).
-- Asking the model for `evidence`, `file` and `change` raised full accuracy to 24/33. Part of that gain comes from the format: naming a file makes the keyword check easier to pass. Category accuracy dropped to 82% because case 09 went from 3/3 to 0/3.
-- Case 09 shows the limit of a log-only approach: the log has the line `Attribute "ap" not found in module "main"`, but the `CMD` that caused it is in the Dockerfile, which the agent never sees. The model reads `ap` as a file name.
+- With a 5-line context window around each error, cases 01-10 scored 24/30 (80%). In case 04 the line that names the cause (`Uvicorn running on http://0.0.0.0:8080`) sat 8 lines after the error and was cut off. Widening the window to 10 lines gave 30/30 category on those cases, but only 15/30 full accuracy once the fix check was added.
+- Case 11 was added later. The old pipeline scored 0/3 on it.
+- Stripping the `env:` noise and keeping everything after the last `##[error]` put the right line in front of the model for case 11, but the model still gave the wrong category. On its own this change did not help.
+- Asking the model for `evidence`, `file` and `change` raised full accuracy on the dev set from 15/33 to 24/33. Part of that gain comes from the format: naming a file makes the keyword check easier to pass. Category accuracy dropped because case 09 went from 3/3 to 0/3.
+- The three held-out cases were then run once, after all changes. A full re-run of the dev set gave exactly the same counts as the first run (27/33 and 24/33).
+
+What the held-out set shows: the dev numbers overstate real accuracy. When the bug is in `main.py` (case 13) the agent works. When it is in `ci.yml` (cases 12, 14) the agent blames the Dockerfile in all 6 runs. In case 14 the log itself says `pip install httpx2`, and the agent followed that hint and picked the wrong category.
 
 Known limitations:
-- The extractor window and prompt were tuned while looking at cases 01-10, and case 11 was also inspected during experiments, so these numbers overstate real accuracy. Clean held-out cases (12-14) are planned.
-- Cases 09 and 11 need information that is not in the log (the Dockerfile content). Giving the agent the repository files is the real fix, not more prompt tuning.
-- The local model is small and runs on CPU (about 3-4 tokens/s): tiny prompt changes can flip answers, and the model has to be given a long timeout (300 s).
+- The held-out set is only 3 cases, so its percentages are rough. The extractor window and prompt were tuned while looking at cases 01-10, and case 11 was inspected during experiments.
+- Cases 09, 11, 12 and 14 need information that is not in the log (the Dockerfile or workflow file content). Giving the agent the repository files is the next step, not more prompt tuning.
+- The local model is small and runs on CPU (about 3-4 tokens/s): tiny prompt changes can flip answers, a full 14-case x 3-run eval takes about 35 minutes, and the model needs a long timeout (300 s).
 - Self-reported confidence is not calibrated: wrong answers often come with 0.8-0.95.
-- Answers are not fully deterministic even at temperature 0, which is why each case is run 3 times.
-- 11 cases on one small app is a small, self-made dataset, not a benchmark.
+- 14 cases on one small app is a small, self-made dataset, not a benchmark.
 
 ## Roadmap
 
@@ -134,7 +143,7 @@ Known limitations:
 - [x] JSON schema validation with retry on invalid output
 - [x] Check the quality of the suggested fix in the eval (keyword check)
 - [x] Ask the model for evidence, file and change
-- [ ] Add clean held-out cases (12-14) and report dev vs held-out accuracy separately
+- [x] Add clean held-out cases (12-14) and report dev vs held-out accuracy separately
 - [ ] Give the agent file context (Dockerfile, ci.yml) when the log alone is not enough
 - [ ] Fetch failed-run logs automatically via the GitHub REST API
 - [ ] Escalate low-confidence diagnoses to a cloud LLM (Anthropic/OpenAI API)
