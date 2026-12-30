@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -8,7 +9,7 @@ import requests
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen3"
 TIMEOUT = 300         # seconds to wait for the model on one call (CPU is slow)
-NUM_CTX = 8192        # context window; log + repo files + answer must fit
+NUM_CTX = int(os.environ.get("NUM_CTX", "8192"))   # context window; log + repo files + answer must fit
 HEAD_CHARS = 250      # from a very long line, keep this many characters from the start...
 TAIL_CHARS = 250      # ...and this many from the end
 MAX_RETRIES = 2       # how many times to re-ask the model if its answer has the wrong shape
@@ -20,11 +21,16 @@ CATEGORIES = ["missing_dependency", "import_typo", "syntax_error",
               "port_mismatch", "dockerfile_error", "dependency_version_error",
               "config_error", "test_failure", "other"]
 
-SYSTEM_PROMPT = f"""You are a CI/CD failure diagnosis assistant.
+def system_prompt(has_files: bool) -> str:
+    """The instructions for the model. The note about repository files is only added when files are given."""
+    files_note = (
+        "You may also be given the repository files (Dockerfile, ci.yml, main.py, requirements.txt) "
+        "as they were when the build failed.\n"
+        "The cause can be in those files and not in the log, so compare the log with the files.\n"
+    ) if (has_files and os.environ.get("FILES_NOTE", "1") == "1") else ""
+    return f"""You are a CI/CD failure diagnosis assistant.
 You will be given the relevant part of a failed GitHub Actions log for a Python FastAPI app built with Docker.
-You may also be given the repository files (Dockerfile, ci.yml, main.py, requirements.txt) as they were when the build failed.
-The cause can be in those files and not in the log, so compare the log with the files.
-Find the root cause and suggest the smallest fix.
+{files_note}Find the root cause and suggest the smallest fix.
 Reply ONLY with JSON in this exact shape:
 {{"evidence": "one line copied exactly from the log that shows the cause",
  "category": one of {CATEGORIES},
@@ -135,7 +141,7 @@ def diagnose(log_text: str, files: dict = None) -> dict:
     if files:
         user_text += f"\n\nRepository files when the build failed:\n{format_files(files)}"
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": system_prompt(bool(files))},
         {"role": "user", "content": user_text},
     ]
     for attempt in range(MAX_RETRIES + 1):
