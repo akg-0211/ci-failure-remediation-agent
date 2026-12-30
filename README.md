@@ -36,7 +36,7 @@ sample_app/              FastAPI app + Dockerfile that the pipeline builds
 sample_app/test_main.py  pytest tests for the sample app
 .github/workflows/       GitHub Actions CI pipeline
 scripts/local_ci.sh      Runs the same pipeline locally in one command
-failures/<case>/         Labeled failure cases: log.txt + expected.json
+failures/<case>/         Labeled failure case: log.txt, expected.json, files/ (repo snapshot at failure time)
 ```
 
 Each failure case also lives on its own branch (for example `failure/01-missing-dependency`), so the failing build can be reproduced at any time.
@@ -106,8 +106,9 @@ In cases 12 and 14 the bug is in `ci.yml`, but the agent blames the Dockerfile e
 python agent/eval.py 3                 # run every case 3 times
 python agent/eval.py 3 06 07 08        # run only some cases
 ```
+**Baseline (no file context, log only):**
 
-The script reports the dev set (cases 01-11) and the held-out set (12-14) separately. Case 11 counts as dev because it was inspected during experiments.
+The script reports the dev set (cases 01-11) and the held-out set (12-14) separately. Case 11 counts as dev because it was inspected during experiments. The table below is the log-only baseline; the file context experiment further down changes the picture.
 
 | Set | Cases | Category accuracy | Full accuracy (category and fix) | Cases right in all 3 runs |
 |-----|-------|-------------------|----------------------------------|---------------------------|
@@ -124,14 +125,39 @@ History:
 - Asking the model for `evidence`, `file` and `change` raised full accuracy on the dev set from 15/33 to 24/33. Part of that gain comes from the format: naming a file makes the keyword check easier to pass. Category accuracy dropped because case 09 went from 3/3 to 0/3.
 - The three held-out cases were then run once, after all changes. A full re-run of the dev set gave exactly the same counts as the first run (27/33 and 24/33).
 
-What the held-out set shows: the dev numbers overstate real accuracy. When the bug is in `main.py` (case 13) the agent works. When it is in `ci.yml` (cases 12, 14) the agent blames the Dockerfile in all 6 runs. In case 14 the log itself says `pip install httpx2`, and the agent followed that hint and picked the wrong category.
+### File context experiment
+
+**Problem:** a CI log often does not show the buggy file (e.g. the wrong `-p 8001:8000` lives in `ci.yml`, not in the log). I added snapshots of the 4 repo files (`Dockerfile`, `ci.yml`, `main.py`, `requirements.txt`) per case under `failures/<case>/files/` and pass them to the model next to the log.
+
+I compared three variants, each run 3 times per case on the same 14 cases:
+
+| Variant | Dev category | Dev full | Held-out category | Held-out full | All category | All full |
+|---|---|---|---|---|---|---|
+| No files (baseline) | 27/33 (82%) | 24/33 (73%) | 6/9 (67%) | 3/9 (33%) | 33/42 (79%) | 27/42 (64%) |
+| Files + extra system-prompt line | 25/33 (76%) | 22/33 (67%) | 6/9 (67%) | 6/9 (67%) | 31/42 (74%) | 28/42 (67%) |
+| **Files, no extra line (default)** | **33/33 (100%)** | **27/33 (82%)** | 6/9 (67%) | 3/9 (33%) | **39/42 (93%)** | **30/42 (71%)** |
+
+*Dev = cases 01-11, held-out = 12-14. "Full" = category correct AND the fix mentions the expected tokens.*
+
+**What I learned**
+- File context helps where the bug is visible only in a file: cases 09 (`main:ap` in the Dockerfile) and 11 (`127.0.0.1`) went from failing to 3/3.
+- One added sentence in the system prompt ("compare the log with the files") flipped cases 04 and 12 to `dockerfile_error`(when the line was unconditional), even with no files attached. I found this with an ablation (files off, line on; then both off). That line is now behind `FILES_NOTE=1` and off by default.
+- The small CPU model is brittle: one sentence can change answers, so every change must be tested alone.
+- Held-out category accuracy did not improve (67% before and after). Case 14 is still 0/3: the model follows the log's `httpx2` hint instead of the missing install.
+
+Without file context, the held-out set shows: the dev numbers overstate real accuracy. When the bug is in `main.py` (case 13) the agent works. When it is in `ci.yml` (cases 12, 14) the agent blames the Dockerfile in all 6 runs. In case 14 the log itself says `pip install httpx2`, and the agent followed that hint and picked the wrong category.
 
 Known limitations:
 - The held-out set is only 3 cases, so its percentages are rough. The extractor window and prompt were tuned while looking at cases 01-10, and case 11 was inspected during experiments.
-- Cases 09, 11, 12 and 14 need information that is not in the log (the Dockerfile or workflow file content). Giving the agent the repository files is the next step, not more prompt tuning.
+- Case 14 still fails with file context (0/3). The log's `httpx2` hint pulls the model toward `dockerfile_error`, and the files do not change that.
 - The local model is small and runs on CPU (about 3-4 tokens/s): tiny prompt changes can flip answers, a full 14-case x 3-run eval takes about 35 minutes, and the model needs a long timeout (300 s).
 - Self-reported confidence is not calibrated: wrong answers often come with 0.8-0.95.
 - 14 cases on one small app is a small, self-made dataset, not a benchmark.
+- Dev 100% is tuned: I changed the prompt/extractor while looking at these cases. It is not a real accuracy figure.
+- Cases 12-14 were used to evaluate file context, so they are no longer clean held-out data. New held-out cases (15+) are needed.
+- The keyword check is both too strict (08, 10, 12: valid fixes fail) and too lenient (04: "change EXPOSE 8000 to 8080" is the wrong direction but passes). "Full" accuracy is only an estimate.
+- Each variant was run once (3 runs per case), so run-to-run variance is not measured.
+- Numbers come from a CPU-only laptop; results on other hardware may differ.
 
 ## Roadmap
 
@@ -139,12 +165,13 @@ Known limitations:
 - [x] GitHub Actions pipeline with smoke test and log capture on failure
 - [x] Local CI script (`scripts/local_ci.sh`)
 - [x] Error extraction, secret redaction, structured JSON diagnosis with a local LLM
-- [x] 11 labeled failure cases and an evaluation script that reports accuracy
+- [x] 14 labeled failure cases and an evaluation script that reports accuracy
 - [x] JSON schema validation with retry on invalid output
 - [x] Check the quality of the suggested fix in the eval (keyword check)
 - [x] Ask the model for evidence, file and change
 - [x] Add clean held-out cases (12-14) and report dev vs held-out accuracy separately
-- [ ] Give the agent file context (Dockerfile, ci.yml) when the log alone is not enough
+- [x] Give the agent file context (Dockerfile, ci.yml) when the log alone is not enough
+- [ ] New clean held-out cases (15+), labels committed before the agent is run on them
 - [ ] Fetch failed-run logs automatically via the GitHub REST API
 - [ ] Escalate low-confidence diagnoses to a cloud LLM (Anthropic/OpenAI API)
 - [ ] RAG over past failures to ground suggested fixes
