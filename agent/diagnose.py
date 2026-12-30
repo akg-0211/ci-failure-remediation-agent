@@ -27,7 +27,7 @@ def system_prompt(has_files: bool) -> str:
         "You may also be given the repository files (Dockerfile, ci.yml, main.py, requirements.txt) "
         "as they were when the build failed.\n"
         "The cause can be in those files and not in the log, so compare the log with the files.\n"
-    ) if (has_files and os.environ.get("FILES_NOTE", "1") == "1") else ""
+    ) if (has_files and os.environ.get("FILES_NOTE", "0") == "1") else ""
     return f"""You are a CI/CD failure diagnosis assistant.
 You will be given the relevant part of a failed GitHub Actions log for a Python FastAPI app built with Docker.
 {files_note}Find the root cause and suggest the smallest fix.
